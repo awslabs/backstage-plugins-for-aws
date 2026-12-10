@@ -70,6 +70,22 @@ Install the frontend package in your Backstage app:
 yarn workspace app add @aws/aws-securityhub-plugin-for-backstage
 ```
 
+Feature discovery is enabled by default, so installing the package is all you need. The plugin registers the API and a "Security Hub" entity content tab at `/security-hub`, shown only for entities with the Security Hub annotations.
+
+If you've turned feature discovery off, add the plugin from the `/alpha` entry point:
+
+```typescript
+import awsSecurityHubPlugin from '@aws/aws-securityhub-plugin-for-backstage/alpha';
+
+const app = createApp({
+  features: [awsSecurityHubPlugin],
+});
+```
+
+#### Legacy frontend system
+
+If your app still uses the legacy frontend system, use the following instead.
+
 Add the Security Hub tab to your entity pages. Edit `packages/app/src/components/catalog/EntityPage.tsx`:
 
 ```tsx

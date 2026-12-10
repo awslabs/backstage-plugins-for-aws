@@ -10,21 +10,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
-import { Entity } from '@backstage/catalog-model';
 import { Route, Routes } from 'react-router-dom';
 import {
   useEntity,
   MissingAnnotationEmptyState,
 } from '@backstage/plugin-catalog-react';
 import { AWS_SECURITYHUB_FINDINGS_TAGS_ANNOTATION } from '@aws/aws-securityhub-plugin-for-backstage-common';
-import { getOneOfEntityAnnotations } from '@aws/aws-core-plugin-for-backstage-common';
 import { AwsSecurityHubPage } from './AwsSecurityHubPage';
+import { isAwsSecurithHubFindingsAvailable } from '../filters';
 
-export const isAwsSecurithHubFindingsAvailable = (entity: Entity) =>
-  getOneOfEntityAnnotations(entity, [
-    AWS_SECURITYHUB_FINDINGS_TAGS_ANNOTATION,
-  ]) !== undefined;
+export { isAwsSecurithHubFindingsAvailable };
 
 export const Router = () => {
   const { entity } = useEntity();
