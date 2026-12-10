@@ -8,6 +8,11 @@
     "directory": "plugins/genai/frontend"
   },
   "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./alpha": "./src/alpha.tsx",
+    "./package.json": "./package.json"
+  },
   "types": "src/index.ts",
   "license": "Apache-2.0",
   "publishConfig": {
@@ -38,8 +43,10 @@
   },
   "dependencies": {
     "@aws/genai-plugin-for-backstage-common": "workspace:^",
+    "@backstage/core-compat-api": "backstage:^",
     "@backstage/core-components": "backstage:^",
     "@backstage/core-plugin-api": "backstage:^",
+    "@backstage/frontend-plugin-api": "backstage:^",
     "@material-ui/core": "^4.12.2",
     "@material-ui/icons": "^4.9.1",
     "eventsource-parser": "^2.0.1",
