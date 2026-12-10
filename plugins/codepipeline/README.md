@@ -71,6 +71,22 @@ Install the frontend package in your Backstage app:
 yarn workspace app add @aws/aws-codepipeline-plugin-for-backstage
 ```
 
+Feature discovery is enabled by default, so installing the package is all you need. The plugin registers the API, an "AWS CodePipeline" entity content tab and an AWS CodePipeline card on the entity overview page, shown only for entities with the CodePipeline annotations.
+
+If you've turned feature discovery off, add the plugin from the `/alpha` entry point:
+
+```typescript
+import awsCodePipelinePlugin from '@aws/aws-codepipeline-plugin-for-backstage/alpha';
+
+const app = createApp({
+  features: [awsCodePipelinePlugin],
+});
+```
+
+#### Legacy frontend system
+
+If your app still uses the legacy frontend system, use the following instead.
+
 Edit `packages/app/src/components/catalog/EntityPage.tsx` to add AWS CodePipeline content to the CI/CD tab of the entity page:
 
 ```typescript

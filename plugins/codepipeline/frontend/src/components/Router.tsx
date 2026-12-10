@@ -10,27 +10,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
-import { Entity } from '@backstage/catalog-model';
 import { Route, Routes } from 'react-router-dom';
 import {
   useEntity,
   MissingAnnotationEmptyState,
 } from '@backstage/plugin-catalog-react';
-import { getOneOfEntityAnnotations } from '@aws/aws-core-plugin-for-backstage-common';
 import {
   AWS_CODEPIPELINE_ARN_ANNOTATION,
-  AWS_CODEPIPELINE_ARN_ANNOTATION_LEGACY,
   AWS_CODEPIPELINE_TAGS_ANNOTATION,
 } from '@aws/aws-codepipeline-plugin-for-backstage-common';
 import { CodePipelineExecutions } from './CodePipelineExecutions';
+import { isAwsCodePipelineAvailable } from '../filters';
 
-export const isAwsCodePipelineAvailable = (entity: Entity) =>
-  getOneOfEntityAnnotations(entity, [
-    AWS_CODEPIPELINE_ARN_ANNOTATION,
-    AWS_CODEPIPELINE_TAGS_ANNOTATION,
-    AWS_CODEPIPELINE_ARN_ANNOTATION_LEGACY,
-  ]) !== undefined;
+export { isAwsCodePipelineAvailable };
 
 export const Router = () => {
   const { entity } = useEntity();
