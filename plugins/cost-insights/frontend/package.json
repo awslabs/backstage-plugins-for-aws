@@ -4,9 +4,14 @@
   "repository": {
     "type": "git",
     "url": "github:awslabs/backstage-plugins-for-aws",
-    "directory": "plugins/ecs/frontend"
+    "directory": "plugins/cost-insights/frontend"
   },
   "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./alpha": "./src/alpha.tsx",
+    "./package.json": "./package.json"
+  },
   "types": "src/index.ts",
   "license": "Apache-2.0",
   "publishConfig": {
@@ -45,6 +50,7 @@
     "@backstage/core-components": "backstage:^",
     "@backstage/core-plugin-api": "backstage:^",
     "@backstage/errors": "backstage:^",
+    "@backstage/frontend-plugin-api": "backstage:^",
     "@backstage/plugin-catalog-react": "backstage:^",
     "@backstage/theme": "backstage:^",
     "@material-ui/core": "^4.12.2",
