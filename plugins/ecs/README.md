@@ -72,6 +72,22 @@ Install the frontend package in your Backstage app:
 yarn workspace app add @aws/amazon-ecs-plugin-for-backstage
 ```
 
+Feature discovery is enabled by default, so installing the package is all you need. The plugin registers the API and an "Amazon ECS" entity content tab at `/ecs`, shown only for entities with the ECS annotations.
+
+If you've turned feature discovery off, add the plugin from the `/alpha` entry point:
+
+```typescript
+import amazonEcsPlugin from '@aws/amazon-ecs-plugin-for-backstage/alpha';
+
+const app = createApp({
+  features: [amazonEcsPlugin],
+});
+```
+
+#### Legacy frontend system
+
+If your app still uses the legacy frontend system, use the following instead.
+
 Edit `packages/app/src/components/catalog/EntityPage.tsx` to add an Amazon ECS service tab to the entity page:
 
 ```typescript
