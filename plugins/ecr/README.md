@@ -64,6 +64,22 @@ Install the frontend packages in your Backstage app:
 yarn workspace app add @aws/amazon-ecr-plugin-for-backstage
 ```
 
+Feature discovery is enabled by default, so installing the package is all you need. The plugin registers the API and an "Amazon ECR" entity content tab at `/ecr`, shown only for entities with the ECR annotations.
+
+If you've turned feature discovery off, add the plugin from the `/alpha` entry point:
+
+```typescript
+import amazonEcrPlugin from '@aws/amazon-ecr-plugin-for-backstage/alpha';
+
+const app = createApp({
+  features: [amazonEcrPlugin],
+});
+```
+
+#### Legacy frontend system
+
+If your app still uses the legacy frontend system, use the following instead.
+
 Edit the `packages/app/src/components/catalog/EntityPage.tsx` and add the imports
 
 ```typescript jsx

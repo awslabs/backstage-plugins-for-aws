@@ -10,14 +10,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
-import { Entity } from '@backstage/catalog-model';
 import { Route, Routes } from 'react-router-dom';
 import {
   useEntity,
   MissingAnnotationEmptyState,
 } from '@backstage/plugin-catalog-react';
-import { getOneOfEntityAnnotations } from '@aws/aws-core-plugin-for-backstage-common';
 import {
   AMAZON_ECR_ARN_ANNOTATION,
   AMAZON_ECR_TAGS_ANNOTATION,
@@ -25,12 +22,9 @@ import {
 import { EcrImages } from './EcrImages';
 import { digestRouteRef } from '../routes';
 import { EcrScanResult } from './EcrScanResult';
+import { isAmazonEcrAvailable } from '../filters';
 
-export const isAmazonEcrAvailable = (entity: Entity) =>
-  getOneOfEntityAnnotations(entity, [
-    AMAZON_ECR_ARN_ANNOTATION,
-    AMAZON_ECR_TAGS_ANNOTATION,
-  ]) !== undefined;
+export { isAmazonEcrAvailable };
 
 export const Router = () => {
   const { entity } = useEntity();
