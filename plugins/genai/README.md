@@ -73,6 +73,24 @@ Install the frontend package in your Backstage app:
 yarn workspace app add @aws/genai-plugin-for-backstage
 ```
 
+Feature discovery is enabled by default, so installing the package is all you need. The plugin registers the API and the chat page at `/assistant/:agentName`.
+
+If you've turned feature discovery off, add the plugin from the `/alpha` entry point:
+
+```typescript
+import awsGenAiPlugin from '@aws/genai-plugin-for-backstage/alpha';
+
+const app = createApp({
+  features: [awsGenAiPlugin],
+});
+```
+
+The chat page URL includes the agent name, for example `/assistant/general` for the `general` agent configured below.
+
+#### Legacy frontend system
+
+If your app still uses the legacy frontend system, use the following instead.
+
 Edit `packages/app/src/App.tsx` to add a route for the chat UI page:
 
 ```typescript

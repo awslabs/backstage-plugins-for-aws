@@ -7,6 +7,11 @@
     "directory": "plugins/securityhub/frontend"
   },
   "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./alpha": "./src/alpha.tsx",
+    "./package.json": "./package.json"
+  },
   "types": "src/index.ts",
   "license": "Apache-2.0",
   "publishConfig": {
@@ -40,8 +45,10 @@
     "@aws/aws-core-plugin-for-backstage-react": "0.5.0",
     "@aws/aws-securityhub-plugin-for-backstage-common": "workspace:^",
     "@backstage/catalog-model": "backstage:^",
+    "@backstage/core-compat-api": "backstage:^",
     "@backstage/core-components": "backstage:^",
     "@backstage/core-plugin-api": "backstage:^",
+    "@backstage/frontend-plugin-api": "backstage:^",
     "@backstage/plugin-catalog-react": "backstage:^",
     "@backstage/theme": "backstage:^",
     "@material-ui/core": "^4.12.2",

@@ -71,6 +71,22 @@ Install the frontend package in your Backstage app:
 yarn workspace app add @aws/aws-codebuild-plugin-for-backstage
 ```
 
+Feature discovery is enabled by default, so installing the package is all you need. The plugin registers the API and an AWS CodeBuild card on the entity overview page, shown only for entities with the CodeBuild annotations.
+
+If you've turned feature discovery off, add the plugin from the `/alpha` entry point:
+
+```typescript
+import awsCodeBuildPlugin from '@aws/aws-codebuild-plugin-for-backstage/alpha';
+
+const app = createApp({
+  features: [awsCodeBuildPlugin],
+});
+```
+
+#### Legacy frontend system
+
+If your app still uses the legacy frontend system, use the following instead.
+
 Edit `packages/app/src/components/catalog/EntityPage.tsx` to add the AWS CodeBuild card to the entity page:
 
 ```typescript

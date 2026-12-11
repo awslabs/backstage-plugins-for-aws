@@ -10,8 +10,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
-import { Entity } from '@backstage/catalog-model';
 import { Route, Routes } from 'react-router-dom';
 import {
   useEntity,
@@ -21,14 +19,10 @@ import {
   AWS_ECS_SERVICE_ARN_ANNOTATION,
   AWS_ECS_SERVICE_TAGS_ANNOTATION,
 } from '@aws/amazon-ecs-plugin-for-backstage-common';
-import { getOneOfEntityAnnotations } from '@aws/aws-core-plugin-for-backstage-common';
 import { EcsServices } from './EcsServices';
+import { isAmazonEcsServiceAvailable } from '../filters';
 
-export const isAmazonEcsServiceAvailable = (entity: Entity) =>
-  getOneOfEntityAnnotations(entity, [
-    AWS_ECS_SERVICE_ARN_ANNOTATION,
-    AWS_ECS_SERVICE_TAGS_ANNOTATION,
-  ]) !== undefined;
+export { isAmazonEcsServiceAvailable };
 
 export const Router = () => {
   const { entity } = useEntity();

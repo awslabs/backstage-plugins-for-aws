@@ -65,6 +65,23 @@ Install the frontend packages in your Backstage app:
 yarn workspace app add @backstage-community/plugin-cost-insights @aws/cost-insights-plugin-for-backstage
 ```
 
+Feature discovery is enabled by default, so installing both packages is all you need. The AWS module overrides the community plugin's `api:cost-insights` extension with the AWS Cost Explorer implementation.
+
+If you've turned feature discovery off, add the community plugin and the AWS module from their `/alpha` entry points:
+
+```typescript
+import costInsightsPlugin from '@backstage-community/plugin-cost-insights/alpha';
+import costInsightsAwsModule from '@aws/cost-insights-plugin-for-backstage/alpha';
+
+const app = createApp({
+  features: [costInsightsPlugin, costInsightsAwsModule],
+});
+```
+
+#### Legacy frontend system
+
+If your app still uses the legacy frontend system, use the following instead.
+
 Edit `packages/app/src/App.tsx` to register the `costInsightsAwsPlugin` plugin:
 
 ```typescript
